@@ -1,0 +1,18 @@
+{
+  "config": {
+    "base": "customers",
+    "base_catalog": null,
+    "custom_sql": "SELECT o.coupon_code,\n       COUNT(DISTINCT o.order_id) AS orders,\n       ROUND(SUM(i.gross_amount), 2) AS gross_sales,\n       ROUND(SUM(i.net_amount), 2) AS net_sales,\n       ROUND(SUM(i.gross_amount - i.net_amount), 2) AS discount_given,\n       ROUND(AVG(i.discount_pct), 1) AS avg_discount_pct\nFROM silver.orders o\nJOIN silver.order_items i ON i.order_id = o.order_id\nWHERE o.order_status IN ('Delivered', 'Shipped')\nGROUP BY o.coupon_code",
+    "filter": null,
+    "group_by": [],
+    "join": null,
+    "joins": [],
+    "measures": [],
+    "sql": "SELECT o.coupon_code, COUNT(DISTINCT o.order_id) AS orders, ROUND(SUM(i.gross_amount), 2) AS gross_sales, ROUND(SUM(i.net_amount), 2) AS net_sales, ROUND(SUM(i.gross_amount - i.net_amount), 2) AS discount_given, ROUND(AVG(i.discount_pct), 1) AS avg_discount_pct FROM urbancart.silver.orders AS o JOIN urbancart.silver.order_items AS i ON i.order_id = o.order_id WHERE o.order_status IN ('Delivered', 'Shipped') GROUP BY o.coupon_code"
+  },
+  "created_at": "2026-12-17 11:59:41.427006+00:00",
+  "enabled": true,
+  "gold_name": "coupon_performance",
+  "target_table": "urbancart.gold.coupon_performance",
+  "updated_at": "2026-12-17 11:59:41.427006+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "zone",
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "sales_by_store",
+      "title": "Net sales by zone:",
+      "type": "pie"
+    },
+    {
+      "agg": "sum",
+      "dimension": "store_name",
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "sales_by_store",
+      "title": "Net sales by store:",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": "city",
+      "limit": 20,
+      "metric": "orders",
+      "sort": "dimension",
+      "table": "sales_by_store",
+      "title": "Orders by city:",
+      "type": "bar"
+    }
+  ],
+  "dashboard_name": "regions_and_stores",
+  "updated_at": "2026-12-18 03:59:24.674025+00:00"
+}

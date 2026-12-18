@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "orders",
+      "limit": 20,
+      "metric": "order_value",
+      "sort": "dimension",
+      "table": "order_status_summary",
+      "title": "Orders by status:",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": "order_status",
+      "limit": 20,
+      "metric": "order_value",
+      "sort": "dimension",
+      "table": "order_status_summary",
+      "title": "Order value by status:",
+      "type": "pie"
+    },
+    {
+      "agg": "sum",
+      "dimension": "order_month",
+      "limit": 20,
+      "metric": "orders",
+      "sort": "dimension",
+      "table": "order_status_summary",
+      "title": "Orders by month:",
+      "type": "line"
+    }
+  ],
+  "dashboard_name": "fulfilment_cancellations_and_returns",
+  "updated_at": "2026-12-18 04:12:32.997160+00:00"
+}

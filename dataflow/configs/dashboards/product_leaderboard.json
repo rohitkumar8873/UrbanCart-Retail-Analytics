@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "product_name",
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "product_performance",
+      "title": "Top products by net sales:",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": "brand",
+      "limit": 20,
+      "metric": "units_sold",
+      "sort": "dimension",
+      "table": "product_performance",
+      "title": "Units sold by brand:",
+      "type": "bar"
+    },
+    {
+      "agg": "max",
+      "dimension": "product_name",
+      "limit": 20,
+      "metric": "return_rate_pct",
+      "sort": "dimension",
+      "table": "product_performance",
+      "title": "Return rate % by product:",
+      "type": "table"
+    }
+  ],
+  "dashboard_name": "product_leaderboard",
+  "updated_at": "2026-12-18 03:49:43.429035+00:00"
+}

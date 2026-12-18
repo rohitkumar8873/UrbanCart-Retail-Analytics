@@ -1,0 +1,46 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "category",
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "sales_by_category",
+      "title": "Net sales by category:",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": "category",
+      "limit": 20,
+      "metric": "units",
+      "sort": "dimension",
+      "table": "sales_by_category",
+      "title": "Gross profit by category:",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": "category",
+      "limit": 20,
+      "metric": "units",
+      "sort": "dimension",
+      "table": "sales_by_category",
+      "title": "Units sold by category:",
+      "type": "pie"
+    },
+    {
+      "agg": "avg",
+      "dimension": "sub_category",
+      "limit": 20,
+      "metric": "margin_pct",
+      "sort": "dimension",
+      "table": "sales_by_category",
+      "title": "Average margin % by sub-category:",
+      "type": "table"
+    }
+  ],
+  "dashboard_name": "category_profitability",
+  "updated_at": "2026-12-18 03:46:34.565993+00:00"
+}

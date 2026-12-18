@@ -1,0 +1,18 @@
+{
+  "config": {
+    "base": "customers",
+    "base_catalog": null,
+    "custom_sql": "SELECT o.order_month, o.channel,\n       COUNT(DISTINCT o.order_id) AS orders,\n       COUNT(DISTINCT o.customer_id) AS customers,\n       ROUND(SUM(i.net_amount), 2) AS net_sales,\n       ROUND(SUM(i.net_amount) / COUNT(DISTINCT o.order_id), 2) AS avg_order_value\nFROM silver.orders o\nJOIN silver.order_items i ON i.order_id = o.order_id\nWHERE o.order_status IN ('Delivered', 'Shipped')\nGROUP BY o.order_month, o.channel",
+    "filter": null,
+    "group_by": [],
+    "join": null,
+    "joins": [],
+    "measures": [],
+    "sql": "SELECT o.order_month, o.channel, COUNT(DISTINCT o.order_id) AS orders, COUNT(DISTINCT o.customer_id) AS customers, ROUND(SUM(i.net_amount), 2) AS net_sales, ROUND(SUM(i.net_amount) / COUNT(DISTINCT o.order_id), 2) AS avg_order_value FROM urbancart.silver.orders AS o JOIN urbancart.silver.order_items AS i ON i.order_id = o.order_id WHERE o.order_status IN ('Delivered', 'Shipped') GROUP BY o.order_month, o.channel"
+  },
+  "created_at": "2026-12-17 11:58:21.618703+00:00",
+  "enabled": true,
+  "gold_name": "channel_mix",
+  "target_table": "urbancart.gold.channel_mix",
+  "updated_at": "2026-12-17 11:58:21.618703+00:00"
+}

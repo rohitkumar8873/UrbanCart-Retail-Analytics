@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "order_date",
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "sales_daily",
+      "title": "Net sales by day:",
+      "type": "line"
+    },
+    {
+      "agg": "sum",
+      "dimension": "channel",
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "sales_daily",
+      "title": "Net sales by channel:",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": null,
+      "limit": 20,
+      "metric": "units",
+      "sort": "dimension",
+      "table": "sales_daily",
+      "title": "Total units sold:",
+      "type": "kpi"
+    }
+  ],
+  "dashboard_name": "daily_sales_live",
+  "updated_at": "2026-12-18 03:42:36.714770+00:00"
+}

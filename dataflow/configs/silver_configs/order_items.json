@@ -1,0 +1,133 @@
+{
+  "bronze_table": "urbancart.bronze.order_items",
+  "config": {
+    "columns": [
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "order_item_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "order_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "product_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "int",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "quantity",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "decimal(18,2)",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "unit_price",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "string",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "discount_pct",
+        "rename_to": "discount_text",
+        "trim": true,
+        "value_map": {}
+      }
+    ],
+    "custom_sql": null,
+    "custom_sql_template": null,
+    "derived_columns": [
+      {
+        "expression": "coalesce(try_cast(regexp_replace(discount_text, '%', '') AS DOUBLE), 0)",
+        "name": "discount_pct"
+      },
+      {
+        "expression": "quantity * unit_price",
+        "name": "gross_amount"
+      },
+      {
+        "expression": "CAST(quantity * unit_price * (1 - coalesce(try_cast(regexp_replace(discount_text, '%', '') AS DOUBLE), 0) / 100) AS DECIMAL(18,2))",
+        "name": "net_amount"
+      }
+    ],
+    "derived_exprs": [
+      "coalesce(try_cast(regexp_replace(discount_text, '%', '') AS DOUBLE), 0) AS `discount_pct`",
+      "quantity * unit_price AS `gross_amount`",
+      "CAST(quantity * unit_price * (1 - coalesce(try_cast(regexp_replace(discount_text, '%', '') AS DOUBLE), 0) / 100) AS DECIMAL(18,2)) AS `net_amount`"
+    ],
+    "expectations": [
+      {
+        "action": "quarantine",
+        "condition": "quantity > 0",
+        "name": "quantity_positive"
+      },
+      {
+        "action": "quarantine",
+        "condition": "unit_price IS NOT NULL",
+        "name": "price_present"
+      },
+      {
+        "action": "quarantine",
+        "condition": "discount_pct BETWEEN 0 AND 90",
+        "name": "discount_in_range"
+      }
+    ],
+    "primary_keys": [
+      "order_item_id"
+    ],
+    "row_filter": null,
+    "select_exprs": [
+      "upper(trim(`order_item_id`)) AS `order_item_id`",
+      "upper(trim(`order_id`)) AS `order_id`",
+      "upper(trim(`product_id`)) AS `product_id`",
+      "try_cast(`quantity` AS int) AS `quantity`",
+      "try_cast(`unit_price` AS decimal(18,2)) AS `unit_price`",
+      "try_cast(trim(`discount_pct`) AS string) AS `discount_text`",
+      "`_rescued_data`",
+      "`_source_file`",
+      "`_file_modified_at`",
+      "`_ingested_at`"
+    ]
+  },
+  "created_at": "2026-12-17 08:43:34.955227+00:00",
+  "enabled": true,
+  "quarantine_table": "urbancart.silver.order_items_quarantine",
+  "source_name": "order_items",
+  "target_table": "urbancart.silver.order_items",
+  "updated_at": "2026-12-17 08:43:34.955227+00:00"
+}

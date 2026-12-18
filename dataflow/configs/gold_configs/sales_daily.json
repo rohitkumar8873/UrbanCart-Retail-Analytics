@@ -1,0 +1,18 @@
+{
+  "config": {
+    "base": "orders",
+    "base_catalog": null,
+    "custom_sql": "SELECT o.order_date, o.channel,\n       COUNT(DISTINCT o.order_id) AS orders,\n       COUNT(DISTINCT o.customer_id) AS customers,\n       SUM(i.quantity) AS units,\n       ROUND(SUM(i.gross_amount), 2) AS gross_sales,\n       ROUND(SUM(i.net_amount), 2) AS net_sales,\n       ROUND(SUM(i.gross_amount - i.net_amount), 2) AS discount_amount\nFROM silver.orders o\nJOIN silver.order_items i ON i.order_id = o.order_id\nWHERE o.order_status IN ('Delivered', 'Shipped')\nGROUP BY o.order_date, o.channel",
+    "filter": null,
+    "group_by": [],
+    "join": null,
+    "joins": [],
+    "measures": [],
+    "sql": "SELECT o.order_date, o.channel, COUNT(DISTINCT o.order_id) AS orders, COUNT(DISTINCT o.customer_id) AS customers, SUM(i.quantity) AS units, ROUND(SUM(i.gross_amount), 2) AS gross_sales, ROUND(SUM(i.net_amount), 2) AS net_sales, ROUND(SUM(i.gross_amount - i.net_amount), 2) AS discount_amount FROM urbancart.silver.orders AS o JOIN urbancart.silver.order_items AS i ON i.order_id = o.order_id WHERE o.order_status IN ('Delivered', 'Shipped') GROUP BY o.order_date, o.channel"
+  },
+  "created_at": "2026-12-17 09:08:09.380142+00:00",
+  "enabled": true,
+  "gold_name": "sales_daily",
+  "target_table": "urbancart.gold.sales_daily",
+  "updated_at": "2026-12-17 09:08:09.380142+00:00"
+}

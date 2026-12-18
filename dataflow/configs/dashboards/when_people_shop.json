@@ -1,0 +1,26 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "order_hour",
+      "limit": 20,
+      "metric": "orders",
+      "sort": "dimension",
+      "table": "sales_by_hour",
+      "title": "Orders by hour of day:",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": "order_weekday",
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "sales_by_hour",
+      "title": "Net sales by weekday:",
+      "type": "bar"
+    }
+  ],
+  "dashboard_name": "when_people_shop",
+  "updated_at": "2026-12-18 04:17:15.688885+00:00"
+}

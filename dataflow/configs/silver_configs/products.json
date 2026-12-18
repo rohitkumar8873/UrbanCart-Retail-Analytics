@@ -1,0 +1,171 @@
+{
+  "bronze_table": "urbancart.bronze.products",
+  "config": {
+    "columns": [
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "product_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "product_name",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "lower",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "category",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "beauty": "Beauty",
+          "elec": "Electronics",
+          "electronics": "Electronics",
+          "fashion": "Fashion",
+          "grocery": "Grocery",
+          "home & kitchen": "Home & Kitchen",
+          "home and kitchen": "Home & Kitchen",
+          "home&kitchen": "Home & Kitchen",
+          "sports": "Sports"
+        }
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "sub_category",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": "Unbranded",
+        "name": "brand",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "decimal(18,2)",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "unit_cost",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "string",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "list_price",
+        "rename_to": "list_price_text",
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": "lower",
+        "cast": "boolean",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "is_active",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "0": "false",
+          "1": "true",
+          "n": "false",
+          "no": "false",
+          "y": "true",
+          "yes": "true"
+        }
+      },
+      {
+        "case": null,
+        "cast": "date",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "launched_on",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      }
+    ],
+    "custom_sql": null,
+    "custom_sql_template": null,
+    "derived_columns": [
+      {
+        "expression": "try_cast(regexp_replace(list_price_text, '[^0-9.]', '') AS DECIMAL(18,2))",
+        "name": "list_price"
+      }
+    ],
+    "derived_exprs": [
+      "try_cast(regexp_replace(list_price_text, '[^0-9.]', '') AS DECIMAL(18,2)) AS `list_price`"
+    ],
+    "expectations": [
+      {
+        "action": "quarantine",
+        "condition": "unit_cost>0",
+        "name": "cost_positive"
+      },
+      {
+        "action": "quarantine",
+        "condition": "list_price IS NOT NULL",
+        "name": "price_parsed"
+      }
+    ],
+    "primary_keys": [
+      "product_id"
+    ],
+    "row_filter": null,
+    "select_exprs": [
+      "upper(trim(`product_id`)) AS `product_id`",
+      "trim(`product_name`) AS `product_name`",
+      "CASE lower(trim(`category`)) WHEN 'electronics' THEN 'Electronics' WHEN 'elec' THEN 'Electronics' WHEN 'fashion' THEN 'Fashion' WHEN 'grocery' THEN 'Grocery' WHEN 'beauty' THEN 'Beauty' WHEN 'sports' THEN 'Sports' WHEN 'home & kitchen' THEN 'Home & Kitchen' WHEN 'home and kitchen' THEN 'Home & Kitchen' WHEN 'home&kitchen' THEN 'Home & Kitchen' ELSE lower(trim(`category`)) END AS `category`",
+      "trim(`sub_category`) AS `sub_category`",
+      "coalesce(trim(`brand`), try_cast('Unbranded' AS STRING)) AS `brand`",
+      "try_cast(`unit_cost` AS decimal(18,2)) AS `unit_cost`",
+      "try_cast(`list_price` AS string) AS `list_price_text`",
+      "try_cast(CASE lower(trim(`is_active`)) WHEN '0' THEN 'false' WHEN '1' THEN 'true' WHEN 'y' THEN 'true' WHEN 'yes' THEN 'true' WHEN 'n' THEN 'false' WHEN 'no' THEN 'false' ELSE lower(trim(`is_active`)) END AS boolean) AS `is_active`",
+      "try_cast(`launched_on` AS date) AS `launched_on`",
+      "`_rescued_data`",
+      "`_source_file`",
+      "`_file_modified_at`",
+      "`_ingested_at`"
+    ]
+  },
+  "created_at": "2026-12-17 08:27:24.987633+00:00",
+  "enabled": true,
+  "quarantine_table": "urbancart.silver.products_quarantine",
+  "source_name": "products",
+  "target_table": "urbancart.silver.products",
+  "updated_at": "2026-12-17 08:27:24.987633+00:00"
+}

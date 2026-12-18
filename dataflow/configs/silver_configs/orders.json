@@ -1,0 +1,171 @@
+{
+  "bronze_table": "urbancart.bronze.orders",
+  "config": {
+    "columns": [
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "order_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "customer_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": "WEB",
+        "name": "store_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "timestamp",
+        "date_formats": [
+          "yyyy-MM-dd HH:mm:ss",
+          "dd/MM/yyyy HH:mm",
+          "dd-MM-yyyy HH:mm",
+          "dd-MMM-yyyy HH:mm:ss"
+        ],
+        "drop": false,
+        "fill_null": null,
+        "name": "order_ts",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": "lower",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": "Unknown",
+        "name": "channel",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "app": "App",
+          "mobile app": "App",
+          "online": "Online",
+          "pos": "Store",
+          "store": "Store",
+          "web": "Online",
+          "website": "Online"
+        }
+      },
+      {
+        "case": "lower",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "order_status",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "canceled": "Cancelled",
+          "cancelled": "Cancelled",
+          "delivered": "Delivered",
+          "delivrd": "Delivered",
+          "pending": "Pending",
+          "returned": "Returned",
+          "shipped": "Shipped"
+        }
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": "NONE",
+        "name": "coupon_code",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      }
+    ],
+    "custom_sql": null,
+    "custom_sql_template": null,
+    "derived_columns": [
+      {
+        "expression": "to_date(order_ts)",
+        "name": "order_date"
+      },
+      {
+        "expression": "date_format(order_ts, 'yyyy-MM')",
+        "name": "order_month"
+      },
+      {
+        "expression": "hour(order_ts)",
+        "name": "order_hour"
+      },
+      {
+        "expression": "date_format(order_ts, 'E')",
+        "name": "order_weekday"
+      }
+    ],
+    "derived_exprs": [
+      "to_date(order_ts) AS `order_date`",
+      "date_format(order_ts, 'yyyy-MM') AS `order_month`",
+      "hour(order_ts) AS `order_hour`",
+      "date_format(order_ts, 'E') AS `order_weekday`"
+    ],
+    "expectations": [
+      {
+        "action": "quarantine",
+        "condition": "order_ts IS NOT NULL",
+        "name": "order_ts_parsed"
+      },
+      {
+        "action": "quarantine",
+        "condition": "order_ts <= current_timestamp()",
+        "name": "not_in_future"
+      },
+      {
+        "action": "warn",
+        "condition": "order_status IN ('Delivered', 'Shipped', 'Cancelled', 'Returned', 'Pending')",
+        "name": "known_status"
+      }
+    ],
+    "primary_keys": [
+      "order_id"
+    ],
+    "row_filter": null,
+    "select_exprs": [
+      "upper(trim(`order_id`)) AS `order_id`",
+      "upper(trim(`customer_id`)) AS `customer_id`",
+      "coalesce(upper(trim(`store_id`)), try_cast('WEB' AS STRING)) AS `store_id`",
+      "coalesce(try_to_timestamp(`order_ts`, 'yyyy-MM-dd HH:mm:ss'), try_to_timestamp(`order_ts`, 'dd/MM/yyyy HH:mm'), try_to_timestamp(`order_ts`, 'dd-MM-yyyy HH:mm'), try_to_timestamp(`order_ts`, 'dd-MMM-yyyy HH:mm:ss')) AS `order_ts`",
+      "coalesce(CASE lower(trim(`channel`)) WHEN 'web' THEN 'Online' WHEN 'website' THEN 'Online' WHEN 'online' THEN 'Online' WHEN 'app' THEN 'App' WHEN 'mobile app' THEN 'App' WHEN 'store' THEN 'Store' WHEN 'pos' THEN 'Store' ELSE lower(trim(`channel`)) END, try_cast('Unknown' AS STRING)) AS `channel`",
+      "CASE lower(trim(`order_status`)) WHEN 'delivered' THEN 'Delivered' WHEN 'delivrd' THEN 'Delivered' WHEN 'shipped' THEN 'Shipped' WHEN 'cancelled' THEN 'Cancelled' WHEN 'canceled' THEN 'Cancelled' WHEN 'returned' THEN 'Returned' WHEN 'pending' THEN 'Pending' ELSE lower(trim(`order_status`)) END AS `order_status`",
+      "coalesce(upper(trim(`coupon_code`)), try_cast('NONE' AS STRING)) AS `coupon_code`",
+      "`_rescued_data`",
+      "`_source_file`",
+      "`_file_modified_at`",
+      "`_ingested_at`"
+    ]
+  },
+  "created_at": "2026-12-17 08:38:54.167702+00:00",
+  "enabled": true,
+  "quarantine_table": "urbancart.silver.orders_quarantine",
+  "source_name": "orders",
+  "target_table": "urbancart.silver.orders",
+  "updated_at": "2026-12-17 08:38:54.167702+00:00"
+}

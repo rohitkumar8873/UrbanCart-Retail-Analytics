@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "full_name",
+      "limit": 78,
+      "metric": "lifetime_value",
+      "sort": "dimension",
+      "table": "customer_360",
+      "title": "Top customers by lifetime value:",
+      "type": "table"
+    },
+    {
+      "agg": "sum",
+      "dimension": "city",
+      "limit": 20,
+      "metric": "lifetime_value",
+      "sort": "dimension",
+      "table": "customer_360",
+      "title": "Lifetime value by city:",
+      "type": "bar"
+    },
+    {
+      "agg": "avg",
+      "dimension": null,
+      "limit": 20,
+      "metric": "lifetime_value",
+      "sort": "dimension",
+      "table": "customer_360",
+      "title": "Average lifetime value:",
+      "type": "kpi"
+    }
+  ],
+  "dashboard_name": "top_customers_and_retention",
+  "updated_at": "2026-12-18 04:07:02.833128+00:00"
+}

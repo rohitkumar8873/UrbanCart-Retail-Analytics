@@ -1,0 +1,10 @@
+bundle:
+  name: "dataflow_urbancart"
+include:
+  - "resources/*.yml"
+targets:
+  dev:
+    mode: "development"
+    default: true
+    workspace:
+      host: "https://dbc-ebdc9baf-5dca.cloud.databricks.com"

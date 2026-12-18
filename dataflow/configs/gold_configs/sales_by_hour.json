@@ -1,0 +1,18 @@
+{
+  "config": {
+    "base": "customers",
+    "base_catalog": null,
+    "custom_sql": "SELECT o.order_weekday, o.order_hour,\n       COUNT(DISTINCT o.order_id) AS orders,\n       ROUND(SUM(i.net_amount), 2) AS net_sales\nFROM silver.orders o\nJOIN silver.order_items i ON i.order_id = o.order_id\nWHERE o.order_status IN ('Delivered', 'Shipped')\nGROUP BY o.order_weekday, o.order_hour",
+    "filter": null,
+    "group_by": [],
+    "join": null,
+    "joins": [],
+    "measures": [],
+    "sql": "SELECT o.order_weekday, o.order_hour, COUNT(DISTINCT o.order_id) AS orders, ROUND(SUM(i.net_amount), 2) AS net_sales FROM urbancart.silver.orders AS o JOIN urbancart.silver.order_items AS i ON i.order_id = o.order_id WHERE o.order_status IN ('Delivered', 'Shipped') GROUP BY o.order_weekday, o.order_hour"
+  },
+  "created_at": "2026-12-17 12:01:20.629941+00:00",
+  "enabled": true,
+  "gold_name": "sales_by_hour",
+  "target_table": "urbancart.gold.sales_by_hour",
+  "updated_at": "2026-12-17 12:01:20.629941+00:00"
+}

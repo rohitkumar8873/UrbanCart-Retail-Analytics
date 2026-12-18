@@ -1,0 +1,18 @@
+{
+  "config": {
+    "base": "order_items",
+    "base_catalog": null,
+    "custom_sql": "SELECT p.category, p.sub_category,\n       COUNT(DISTINCT o.order_id) AS orders,\n       SUM(i.quantity) AS units,\n       ROUND(SUM(i.net_amount), 2) AS net_sales,\n       ROUND(SUM(i.quantity * p.unit_cost), 2) AS cost,\n       ROUND(SUM(i.net_amount) - SUM(i.quantity * p.unit_cost), 2) AS gross_profit,\n       ROUND(100 * (SUM(i.net_amount) - SUM(i.quantity * p.unit_cost)) / SUM(i.net_amount), 1) AS margin_pct\nFROM silver.order_items i\nJOIN silver.orders o ON o.order_id = i.order_id\nJOIN silver.products p ON p.product_id = i.product_id\nWHERE o.order_status IN ('Delivered', 'Shipped')\nGROUP BY p.category, p.sub_category",
+    "filter": null,
+    "group_by": [],
+    "join": null,
+    "joins": [],
+    "measures": [],
+    "sql": "SELECT p.category, p.sub_category, COUNT(DISTINCT o.order_id) AS orders, SUM(i.quantity) AS units, ROUND(SUM(i.net_amount), 2) AS net_sales, ROUND(SUM(i.quantity * p.unit_cost), 2) AS cost, ROUND(SUM(i.net_amount) - SUM(i.quantity * p.unit_cost), 2) AS gross_profit, ROUND(100 * (SUM(i.net_amount) - SUM(i.quantity * p.unit_cost)) / SUM(i.net_amount), 1) AS margin_pct FROM urbancart.silver.order_items AS i JOIN urbancart.silver.orders AS o ON o.order_id = i.order_id JOIN urbancart.silver.products AS p ON p.product_id = i.product_id WHERE o.order_status IN ('Delivered', 'Shipped') GROUP BY p.category, p.sub_category"
+  },
+  "created_at": "2026-12-17 09:10:47.938421+00:00",
+  "enabled": true,
+  "gold_name": "sales_by_category",
+  "target_table": "urbancart.gold.sales_by_category",
+  "updated_at": "2026-12-17 09:10:47.938421+00:00"
+}
