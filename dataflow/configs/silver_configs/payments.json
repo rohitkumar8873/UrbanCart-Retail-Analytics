@@ -1,0 +1,155 @@
+{
+  "bronze_table": "urbancart.bronze.payments",
+  "config": {
+    "columns": [
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "payment_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "order_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "timestamp",
+        "date_formats": [
+          "yyyy-MM-dd HH:mm:ss",
+          "dd/MM/yyyy HH:mm",
+          "dd-MMM-yyyy HH:mm:ss",
+          "dd-MM-yyyy HH:mm"
+        ],
+        "drop": false,
+        "fill_null": null,
+        "name": "payment_ts",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "string",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "amount",
+        "rename_to": "amount_text",
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": "lower",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "payment_method",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "card": "Card",
+          "cash on delivery": "COD",
+          "cc": "Card",
+          "cod": "COD",
+          "credit card": "Card",
+          "gpay": "UPI",
+          "net banking": "NetBanking",
+          "netbanking": "NetBanking",
+          "paytm wallet": "Wallet",
+          "phonepe": "UPI",
+          "upi": "UPI",
+          "wallet": "Wallet"
+        }
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "payment_status",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "FAILURE": "FAILED"
+        }
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "gateway_ref",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      }
+    ],
+    "custom_sql": null,
+    "custom_sql_template": null,
+    "derived_columns": [
+      {
+        "expression": "try_cast(regexp_replace(amount_text, '[^0-9.]', '') AS DECIMAL(18,2))",
+        "name": "amount"
+      },
+      {
+        "expression": "date_format(payment_ts, 'yyyy-MM')",
+        "name": "payment_month"
+      }
+    ],
+    "derived_exprs": [
+      "try_cast(regexp_replace(amount_text, '[^0-9.]', '') AS DECIMAL(18,2)) AS `amount`",
+      "date_format(payment_ts, 'yyyy-MM') AS `payment_month`"
+    ],
+    "expectations": [
+      {
+        "action": "quarantine",
+        "condition": "amount IS NOT NULL AND amount > 0",
+        "name": "amount_parsed"
+      },
+      {
+        "action": "warn",
+        "condition": "payment_method IN ('UPI', 'Card', 'COD', 'Wallet', 'NetBanking')",
+        "name": "known_method"
+      }
+    ],
+    "primary_keys": [
+      "payment_id"
+    ],
+    "row_filter": null,
+    "select_exprs": [
+      "upper(trim(`payment_id`)) AS `payment_id`",
+      "upper(trim(`order_id`)) AS `order_id`",
+      "coalesce(try_to_timestamp(`payment_ts`, 'yyyy-MM-dd HH:mm:ss'), try_to_timestamp(`payment_ts`, 'dd/MM/yyyy HH:mm'), try_to_timestamp(`payment_ts`, 'dd-MMM-yyyy HH:mm:ss'), try_to_timestamp(`payment_ts`, 'dd-MM-yyyy HH:mm')) AS `payment_ts`",
+      "try_cast(`amount` AS string) AS `amount_text`",
+      "CASE lower(trim(`payment_method`)) WHEN 'upi' THEN 'UPI' WHEN 'gpay' THEN 'UPI' WHEN 'phonepe' THEN 'UPI' WHEN 'card' THEN 'Card' WHEN 'credit card' THEN 'Card' WHEN 'cc' THEN 'Card' WHEN 'cod' THEN 'COD' WHEN 'cash on delivery' THEN 'COD' WHEN 'wallet' THEN 'Wallet' WHEN 'paytm wallet' THEN 'Wallet' WHEN 'netbanking' THEN 'NetBanking' WHEN 'net banking' THEN 'NetBanking' ELSE lower(trim(`payment_method`)) END AS `payment_method`",
+      "CASE upper(trim(`payment_status`)) WHEN 'FAILURE' THEN 'FAILED' ELSE upper(trim(`payment_status`)) END AS `payment_status`",
+      "trim(`gateway_ref`) AS `gateway_ref`",
+      "`_rescued_data`",
+      "`_source_file`",
+      "`_file_modified_at`",
+      "`_ingested_at`"
+    ]
+  },
+  "created_at": "2026-12-17 08:49:18.161839+00:00",
+  "enabled": true,
+  "quarantine_table": "urbancart.silver.payments_quarantine",
+  "source_name": "payments",
+  "target_table": "urbancart.silver.payments",
+  "updated_at": "2026-12-17 08:49:18.161839+00:00"
+}

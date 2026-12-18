@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "segment",
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "segment_summary",
+      "title": "Net sales by segment:",
+      "type": "bar"
+    },
+    {
+      "agg": "avg",
+      "dimension": "segment",
+      "limit": 20,
+      "metric": "sales_per_buyer",
+      "sort": "dimension",
+      "table": "segment_summary",
+      "title": "Average sales per buyer by segment:",
+      "type": "bar"
+    },
+    {
+      "agg": "count",
+      "dimension": "activity",
+      "limit": 20,
+      "metric": "orders",
+      "sort": "dimension",
+      "table": "customer_360",
+      "title": "Customers by activity:",
+      "type": "pie"
+    }
+  ],
+  "dashboard_name": "customer_segments",
+  "updated_at": "2026-12-18 04:03:48.629906+00:00"
+}

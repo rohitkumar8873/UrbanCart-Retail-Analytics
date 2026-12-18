@@ -1,0 +1,18 @@
+{
+  "config": {
+    "base": "orders",
+    "base_catalog": null,
+    "custom_sql": "SELECT r.zone, r.region_name, s.store_id, s.store_name, s.city, s.store_type, s.sq_ft,\n       COUNT(DISTINCT o.order_id) AS orders,\n       ROUND(SUM(i.net_amount), 2) AS net_sales,\n       ROUND(SUM(i.net_amount) / COUNT(DISTINCT o.order_id), 2) AS avg_order_value,\n       ROUND(SUM(i.net_amount) / NULLIF(s.sq_ft, 0), 2) AS sales_per_sq_ft\nFROM silver.orders o\nJOIN silver.order_items i ON i.order_id = o.order_id\nJOIN silver.stores s ON s.store_id = o.store_id\nLEFT JOIN silver.regions r ON r.region_code = s.region_code\nWHERE o.order_status IN ('Delivered', 'Shipped')\nGROUP BY r.zone, r.region_name, s.store_id, s.store_name, s.city, s.store_type, s.sq_ft",
+    "filter": null,
+    "group_by": [],
+    "join": null,
+    "joins": [],
+    "measures": [],
+    "sql": "SELECT r.zone, r.region_name, s.store_id, s.store_name, s.city, s.store_type, s.sq_ft, COUNT(DISTINCT o.order_id) AS orders, ROUND(SUM(i.net_amount), 2) AS net_sales, ROUND(SUM(i.net_amount) / COUNT(DISTINCT o.order_id), 2) AS avg_order_value, ROUND(SUM(i.net_amount) / NULLIF(s.sq_ft, 0), 2) AS sales_per_sq_ft FROM urbancart.silver.orders AS o JOIN urbancart.silver.order_items AS i ON i.order_id = o.order_id JOIN urbancart.silver.stores AS s ON s.store_id = o.store_id LEFT JOIN urbancart.silver.regions AS r ON r.region_code = s.region_code WHERE o.order_status IN ('Delivered', 'Shipped') GROUP BY r.zone, r.region_name, s.store_id, s.store_name, s.city, s.store_type, s.sq_ft"
+  },
+  "created_at": "2026-12-17 11:44:56.336159+00:00",
+  "enabled": true,
+  "gold_name": "sales_by_store",
+  "target_table": "urbancart.gold.sales_by_store",
+  "updated_at": "2026-12-17 11:44:56.336159+00:00"
+}

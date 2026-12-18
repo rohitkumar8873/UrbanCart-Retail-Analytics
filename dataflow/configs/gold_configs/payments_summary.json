@@ -1,0 +1,18 @@
+{
+  "config": {
+    "base": "customers",
+    "base_catalog": null,
+    "custom_sql": "SELECT payment_month, payment_method, payment_status,\n       COUNT(*) AS payments,\n       ROUND(SUM(amount), 2) AS amount,\n       ROUND(AVG(amount), 2) AS avg_amount\nFROM silver.payments\nGROUP BY payment_month, payment_method, payment_status",
+    "filter": null,
+    "group_by": [],
+    "join": null,
+    "joins": [],
+    "measures": [],
+    "sql": "SELECT payment_month, payment_method, payment_status, COUNT(*) AS payments, ROUND(SUM(amount), 2) AS amount, ROUND(AVG(amount), 2) AS avg_amount FROM urbancart.silver.payments GROUP BY payment_month, payment_method, payment_status"
+  },
+  "created_at": "2026-12-17 11:55:06.214346+00:00",
+  "enabled": true,
+  "gold_name": "payments_summary",
+  "target_table": "urbancart.gold.payments_summary",
+  "updated_at": "2026-12-17 11:55:06.214346+00:00"
+}

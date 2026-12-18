@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "payment_method",
+      "limit": 20,
+      "metric": "amount",
+      "sort": "dimension",
+      "table": "payments_summary",
+      "title": "Amount by payment method:",
+      "type": "pie"
+    },
+    {
+      "agg": "sum",
+      "dimension": "payment_status",
+      "limit": 20,
+      "metric": "payments",
+      "sort": "dimension",
+      "table": "payments_summary",
+      "title": "Payments by status:",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": "payment_month",
+      "limit": 20,
+      "metric": "amount",
+      "sort": "dimension",
+      "table": "payments_summary",
+      "title": "Payment amount by month:",
+      "type": "line"
+    }
+  ],
+  "dashboard_name": "payments_and_collections",
+  "updated_at": "2026-12-18 04:09:51.317993+00:00"
+}

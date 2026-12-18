@@ -1,0 +1,46 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": null,
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "monthly_kpis",
+      "title": "Total net sales:",
+      "type": "kpi"
+    },
+    {
+      "agg": "sum",
+      "dimension": null,
+      "limit": 20,
+      "metric": "orders",
+      "sort": "dimension",
+      "table": "monthly_kpis",
+      "title": "Total orders:",
+      "type": "kpi"
+    },
+    {
+      "agg": "sum",
+      "dimension": "order_month",
+      "limit": 20,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "monthly_kpis",
+      "title": "Net sales by month:",
+      "type": "line"
+    },
+    {
+      "agg": "sum",
+      "dimension": "order_month",
+      "limit": 20,
+      "metric": "new_customers",
+      "sort": "dimension",
+      "table": "monthly_kpis",
+      "title": "New customers by month:",
+      "type": "bar"
+    }
+  ],
+  "dashboard_name": "executive_overview",
+  "updated_at": "2026-12-18 03:33:19.716400+00:00"
+}

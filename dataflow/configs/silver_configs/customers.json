@@ -1,0 +1,190 @@
+{
+  "bronze_table": "urbancart.bronze.customers",
+  "config": {
+    "columns": [
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "customer_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "first_name",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "last_name",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "lower",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "email",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "string",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "phone",
+        "rename_to": "phone_raw",
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": "UNKNOWN",
+        "name": "city",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "date",
+        "date_formats": [
+          "yyyy-MM-dd",
+          "dd/MM/yyyy",
+          "dd-MMM-yyyy"
+        ],
+        "drop": false,
+        "fill_null": null,
+        "name": "signup_date",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "lower",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "segment",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "bronze": "Bronze",
+          "gld": "Gold",
+          "gold": "Gold",
+          "plat": "Platinum",
+          "platinum": "Platinum",
+          "silver": "Silver"
+        }
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "gender",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "FEMALE": "F",
+          "MALE": "M"
+        }
+      },
+      {
+        "case": null,
+        "cast": "date",
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "date_of_birth",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      }
+    ],
+    "custom_sql": null,
+    "custom_sql_template": null,
+    "derived_columns": [
+      {
+        "expression": "concat_ws(' ', first_name, last_name)",
+        "name": "full_name"
+      },
+      {
+        "expression": "right(regexp_replace(phone_raw, '[^0-9]', ''), 10)",
+        "name": "phone"
+      },
+      {
+        "expression": "floor(months_between(current_date(), date_of_birth) / 12)",
+        "name": "age"
+      }
+    ],
+    "derived_exprs": [
+      "concat_ws(' ', first_name, last_name) AS `full_name`",
+      "right(regexp_replace(phone_raw, '[^0-9]', ''), 10) AS `phone`",
+      "floor(months_between(current_date(), date_of_birth) / 12) AS `age`"
+    ],
+    "expectations": [
+      {
+        "action": "warn",
+        "condition": "email IS NULL OR email RLIKE '^[^@ ]+@[^@ ]+[.][a-z]{2,}$'",
+        "name": "valid_email"
+      },
+      {
+        "action": "warn",
+        "condition": "segment IN ('Platinum', 'Gold', 'Silver', 'Bronze')",
+        "name": "known_segment"
+      }
+    ],
+    "primary_keys": [
+      "customer_id"
+    ],
+    "row_filter": null,
+    "select_exprs": [
+      "upper(trim(`customer_id`)) AS `customer_id`",
+      "trim(`first_name`) AS `first_name`",
+      "trim(`last_name`) AS `last_name`",
+      "lower(trim(`email`)) AS `email`",
+      "try_cast(trim(`phone`) AS string) AS `phone_raw`",
+      "coalesce(upper(trim(`city`)), try_cast('UNKNOWN' AS STRING)) AS `city`",
+      "coalesce(try_to_date(trim(`signup_date`), 'yyyy-MM-dd'), try_to_date(trim(`signup_date`), 'dd/MM/yyyy'), try_to_date(trim(`signup_date`), 'dd-MMM-yyyy')) AS `signup_date`",
+      "CASE lower(trim(`segment`)) WHEN 'gold' THEN 'Gold' WHEN 'plat' THEN 'Platinum' WHEN 'gld' THEN 'Gold' WHEN 'platinum' THEN 'Platinum' WHEN 'silver' THEN 'Silver' WHEN 'bronze' THEN 'Bronze' ELSE lower(trim(`segment`)) END AS `segment`",
+      "CASE upper(trim(`gender`)) WHEN 'MALE' THEN 'M' WHEN 'FEMALE' THEN 'F' ELSE upper(trim(`gender`)) END AS `gender`",
+      "try_cast(trim(`date_of_birth`) AS date) AS `date_of_birth`",
+      "`_rescued_data`",
+      "`_source_file`",
+      "`_file_modified_at`",
+      "`_ingested_at`"
+    ]
+  },
+  "created_at": "2026-12-17 08:15:44.285404+00:00",
+  "enabled": true,
+  "quarantine_table": "urbancart.silver.customers_quarantine",
+  "source_name": "customers",
+  "target_table": "urbancart.silver.customers",
+  "updated_at": "2026-12-17 08:15:44.285404+00:00"
+}

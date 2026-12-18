@@ -1,0 +1,84 @@
+{
+  "bronze_table": "urbancart.bronze.regions",
+  "config": {
+    "columns": [
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "region_code",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "region_name",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "chandigarh tricity": "Chandigarh Tricity"
+        }
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": "Unassigned",
+        "name": "zone",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "regional_manager",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      }
+    ],
+    "custom_sql": null,
+    "custom_sql_template": null,
+    "derived_columns": [],
+    "derived_exprs": [],
+    "expectations": [
+      {
+        "action": "drop",
+        "condition": "region_code RLIKE '^[A-Z][0-9]{2}$'",
+        "name": "region_code_format"
+      }
+    ],
+    "primary_keys": [
+      "region_code"
+    ],
+    "row_filter": null,
+    "select_exprs": [
+      "upper(trim(`region_code`)) AS `region_code`",
+      "CASE trim(`region_name`) WHEN 'chandigarh tricity' THEN 'Chandigarh Tricity' ELSE trim(`region_name`) END AS `region_name`",
+      "coalesce(trim(`zone`), try_cast('Unassigned' AS STRING)) AS `zone`",
+      "trim(`regional_manager`) AS `regional_manager`",
+      "`_rescued_data`",
+      "`_source_file`",
+      "`_file_modified_at`",
+      "`_ingested_at`"
+    ]
+  },
+  "created_at": "2026-12-17 07:35:18.966533+00:00",
+  "enabled": true,
+  "quarantine_table": "urbancart.silver.regions_quarantine",
+  "source_name": "regions",
+  "target_table": "urbancart.silver.regions",
+  "updated_at": "2026-12-17 07:40:22.893673+00:00"
+}

@@ -1,0 +1,134 @@
+{
+  "bronze_table": "urbancart.bronze.stores",
+  "config": {
+    "columns": [
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "store_id",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "store_name",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "city",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": "upper",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "region_code",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {}
+      },
+      {
+        "case": null,
+        "cast": "date",
+        "date_formats": [
+          "yyyy-MM-dd",
+          "dd-MMM-yyyy",
+          "dd/MM/yyyy"
+        ],
+        "drop": false,
+        "fill_null": null,
+        "name": "opened_on",
+        "rename_to": null,
+        "trim": false,
+        "value_map": {}
+      },
+      {
+        "case": "lower",
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": "Unknown",
+        "name": "store_type",
+        "rename_to": null,
+        "trim": true,
+        "value_map": {
+          "flagship": "Flagship",
+          "high street": "High Street",
+          "mall": "Mall",
+          "online": "Online"
+        }
+      },
+      {
+        "case": null,
+        "cast": null,
+        "date_formats": [],
+        "drop": false,
+        "fill_null": null,
+        "name": "sq_ft",
+        "rename_to": "sq_ft_text",
+        "trim": false,
+        "value_map": {}
+      }
+    ],
+    "custom_sql": null,
+    "custom_sql_template": null,
+    "derived_columns": [
+      {
+        "expression": "try_cast(regexp_replace(sq_ft_text, '[^0-9]', '') AS INT)",
+        "name": "sq_ft"
+      }
+    ],
+    "derived_exprs": [
+      "try_cast(regexp_replace(sq_ft_text, '[^0-9]', '') AS INT) AS `sq_ft`"
+    ],
+    "expectations": [
+      {
+        "action": "warn",
+        "condition": "opened_on IS NOT NULL",
+        "name": "opened_on_parsed"
+      }
+    ],
+    "primary_keys": [
+      "store_id"
+    ],
+    "row_filter": null,
+    "select_exprs": [
+      "upper(trim(`store_id`)) AS `store_id`",
+      "trim(`store_name`) AS `store_name`",
+      "upper(trim(`city`)) AS `city`",
+      "upper(trim(`region_code`)) AS `region_code`",
+      "coalesce(try_to_date(`opened_on`, 'yyyy-MM-dd'), try_to_date(`opened_on`, 'dd-MMM-yyyy'), try_to_date(`opened_on`, 'dd/MM/yyyy')) AS `opened_on`",
+      "coalesce(CASE lower(trim(`store_type`)) WHEN 'mall' THEN 'Mall' WHEN 'flagship' THEN 'Flagship' WHEN 'high street' THEN 'High Street' WHEN 'online' THEN 'Online' ELSE lower(trim(`store_type`)) END, try_cast('Unknown' AS STRING)) AS `store_type`",
+      "`sq_ft` AS `sq_ft_text`",
+      "`_rescued_data`",
+      "`_source_file`",
+      "`_file_modified_at`",
+      "`_ingested_at`"
+    ]
+  },
+  "created_at": "2026-12-17 07:57:47.277628+00:00",
+  "enabled": true,
+  "quarantine_table": "urbancart.silver.stores_quarantine",
+  "source_name": "stores",
+  "target_table": "urbancart.silver.stores",
+  "updated_at": "2026-12-17 07:57:47.277628+00:00"
+}

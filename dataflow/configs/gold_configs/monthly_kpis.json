@@ -1,0 +1,18 @@
+{
+  "config": {
+    "base": "customers",
+    "base_catalog": null,
+    "custom_sql": "WITH sales AS (\n  SELECT o.order_month, o.order_id, o.customer_id, i.net_amount, i.quantity * p.unit_cost AS cost\n  FROM silver.orders o\n  JOIN silver.order_items i ON i.order_id = o.order_id\n  JOIN silver.products p ON p.product_id = i.product_id\n  WHERE o.order_status IN ('Delivered', 'Shipped')\n),\nfirsts AS (\n  SELECT customer_id, MIN(order_month) AS first_month FROM sales GROUP BY customer_id\n)\nSELECT s.order_month,\n       COUNT(DISTINCT s.order_id) AS orders,\n       COUNT(DISTINCT s.customer_id) AS customers,\n       COUNT(DISTINCT CASE WHEN f.first_month = s.order_month THEN s.customer_id END) AS new_customers,\n       ROUND(SUM(s.net_amount), 2) AS net_sales,\n       ROUND(SUM(s.net_amount) - SUM(s.cost), 2) AS gross_profit,\n       ROUND(SUM(s.net_amount) / COUNT(DISTINCT s.order_id), 2) AS avg_order_value\nFROM sales s\nJOIN firsts f ON f.customer_id = s.customer_id\nGROUP BY s.order_month",
+    "filter": null,
+    "group_by": [],
+    "join": null,
+    "joins": [],
+    "measures": [],
+    "sql": "WITH sales AS (SELECT o.order_month, o.order_id, o.customer_id, i.net_amount, i.quantity * p.unit_cost AS cost FROM urbancart.silver.orders AS o JOIN urbancart.silver.order_items AS i ON i.order_id = o.order_id JOIN urbancart.silver.products AS p ON p.product_id = i.product_id WHERE o.order_status IN ('Delivered', 'Shipped')), firsts AS (SELECT customer_id, MIN(order_month) AS first_month FROM sales GROUP BY customer_id) SELECT s.order_month, COUNT(DISTINCT s.order_id) AS orders, COUNT(DISTINCT s.customer_id) AS customers, COUNT(DISTINCT CASE WHEN f.first_month = s.order_month THEN s.customer_id END) AS new_customers, ROUND(SUM(s.net_amount), 2) AS net_sales, ROUND(SUM(s.net_amount) - SUM(s.cost), 2) AS gross_profit, ROUND(SUM(s.net_amount) / COUNT(DISTINCT s.order_id), 2) AS avg_order_value FROM sales AS s JOIN firsts AS f ON f.customer_id = s.customer_id GROUP BY s.order_month"
+  },
+  "created_at": "2026-12-17 09:09:23.769123+00:00",
+  "enabled": true,
+  "gold_name": "monthly_kpis",
+  "target_table": "urbancart.gold.monthly_kpis",
+  "updated_at": "2026-12-17 09:09:23.769123+00:00"
+}

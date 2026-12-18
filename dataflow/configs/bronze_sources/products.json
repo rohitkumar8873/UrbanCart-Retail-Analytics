@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-12-17 06:57:39.730410+00:00",
+  "enabled": true,
+  "file_format": "csv",
+  "landing_path": "/Volumes/urbancart/landing/raw_files/products/",
+  "reader_options": {
+    "cloudFiles.inferColumnTypes": "true",
+    "header": "true"
+  },
+  "source_name": "products",
+  "target_table": "urbancart.bronze.products",
+  "updated_at": "2026-12-17 06:57:39.730410+00:00"
+}

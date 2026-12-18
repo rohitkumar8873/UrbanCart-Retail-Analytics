@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "agg": "sum",
+      "dimension": "channel",
+      "limit": 44,
+      "metric": "net_sales",
+      "sort": "dimension",
+      "table": "channel_mix",
+      "title": "Net sales by channel:",
+      "type": "bar"
+    },
+    {
+      "agg": "sum",
+      "dimension": "order_month",
+      "limit": 20,
+      "metric": "orders",
+      "sort": "dimension",
+      "table": "channel_mix",
+      "title": "Orders by month:",
+      "type": "line"
+    },
+    {
+      "agg": "sum",
+      "dimension": "coupon_code",
+      "limit": 20,
+      "metric": "discount_given",
+      "sort": "dimension",
+      "table": "coupon_performance",
+      "title": "Discount given by coupon:",
+      "type": "bar"
+    }
+  ],
+  "dashboard_name": "channels_and_coupons",
+  "updated_at": "2026-12-18 04:15:04.203329+00:00"
+}
